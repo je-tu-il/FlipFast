@@ -1,0 +1,62 @@
+{
+  "identifier": "com.jetuil.flipfast.storekit",
+  "products": [
+    {
+      "displayPrice": "19.99",
+      "familyShareable": false,
+      "internalID": "NC0002",
+      "localizations": [
+        {
+          "description": "One-time unlock, unlimited flips",
+          "displayName": "Lifetime Reseller",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.jetuil.flipfast.lifetime",
+      "referenceName": "Lifetime Reseller",
+      "type": "NonConsumable"
+    }
+  ],
+  "settings": {
+    "_failTransactionsEnabled": false,
+    "_storefront": "USA"
+  },
+  "subscriptionGroups": [
+    {
+      "id": "PRO_GROUP",
+      "localizations": [],
+      "name": "Pro",
+      "subscriptions": [
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "4.99",
+          "familyShareable": false,
+          "groupNumber": 1,
+          "internalID": "SUB0001",
+          "introductoryOffer": {
+            "internalID": "INTRO0001",
+            "paymentMode": "free",
+            "subscriptionPeriod": "P3D"
+          },
+          "localizations": [
+            {
+              "description": "3-day free trial, then $4.99/month",
+              "displayName": "Monthly Reseller",
+              "locale": "en_US"
+            }
+          ],
+          "productID": "com.jetuil.flipfast.monthly",
+          "recurringSubscriptionPeriod": "P1M",
+          "referenceName": "Monthly Reseller",
+          "subscriptionGroupID": "PRO_GROUP",
+          "type": "RecurringSubscription"
+        }
+      ]
+    }
+  ],
+  "version": {
+    "major": 3,
+    "minor": 0
+  }
+}

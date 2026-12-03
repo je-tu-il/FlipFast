@@ -1,0 +1,50 @@
+name: Build & Release iOS IPA
+
+on:
+  push:
+    branches: [ "main" ]
+    tags: [ "v*" ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Build and export unsigned IPA
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode Project
+        run: xcodegen generate
+
+      - name: Build Archive
+        run: |
+          xcodebuild clean archive \
+            -project FlipFast.xcodeproj \
+            -scheme FlipFast \
+            -configuration Release \
+            -archivePath $PWD/build/FlipFast.xcarchive \
+            -sdk iphoneos \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO
+
+      - name: Export Unsigned IPA
+        run: |
+          mkdir -p Payload
+          cp -r build/FlipFast.xcarchive/Products/Applications/FlipFast.app Payload/
+          zip -r FlipFast.ipa Payload
+
+      - name: Upload IPA Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: FlipFast-IPA
+          path: FlipFast.ipa
+          if-no-files-found: error
